@@ -3,7 +3,13 @@
 <title>Live DONDA⁺ · liste d'attente</title>
 
 <link rel="canonical" href="https://dondaco.github.io/dondaco/acces/">
-<script>location.replace("/dondaco/acces/"+location.search+location.hash)</script>
+<script>
+/* 29/12 (Donda) : envois du live TikTok ouverts → formulaire ; sinon, ou sans réponse en 2 s → accueil. Un lien d'invitation (?…) va toujours à l'accueil. */
+(function(){var fini=false;function va(p){if(fini)return;fini=true;location.replace(p+location.search+location.hash)}
+if(location.search)return va("/dondaco/acces/");
+setTimeout(function(){va("/dondaco/acces/")},2000);
+fetch("https://donda-liste.dacruzr2011.workers.dev/son/etat",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){va(j.ouvert===true?"/dondaco/son/":"/dondaco/acces/")}).catch(function(){va("/dondaco/acces/")})})();
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=/dondaco/acces/"></noscript>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2a62a;font:18px system-ui;color:#2a1c10}a{color:inherit}</style></head>
 <body><a href="/dondaco/acces/">Ouvrir la page</a></body></html>
